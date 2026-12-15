@@ -1,0 +1,28 @@
+{
+  "accounts": [
+    {
+      "user": "your_phone_or_email",
+      "password": "your_password",
+      "min_step": 18000,
+      "max_step": 25000
+    }
+  ],
+  "sleep_gap": 5,
+  "use_concurrent": false,
+  "retry_attempts": 3,
+  "retry_backoff_seconds": 2,
+  "schedule": {
+    "window_start": "09:00",
+    "window_end": "11:59",
+    "run_on_start": false
+  },
+  "notify": {
+    "push_plus_token": "",
+    "push_plus_max": 30,
+    "wechat_webhook_key": "",
+    "telegram_bot_token": "",
+    "telegram_chat_id": "",
+    "telegram_proxy": "",
+    "telegram_api_base": "https://api.telegram.org"
+  }
+}

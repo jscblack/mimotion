@@ -1,2 +1,12 @@
 /.idea/
 __pycache__/
+*.pyc
+*.pyo
+.venv/
+data/
+config.json
+tokens.json
+state.json
+.run.lock
+.heartbeat
+*.corrupt.*

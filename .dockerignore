@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+*.pyo
+.idea
+data
+tests
+unraid
+README.md
+LICENSE

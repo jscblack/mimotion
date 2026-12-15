@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>mimotion</Name>
+  <Repository>ghcr.io/jscblack/mimotion:latest</Repository>
+  <Registry>https://github.com/jscblack/mimotion/pkgs/container/mimotion</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Project>https://github.com/jscblack/mimotion</Project>
+  <Overview>Self-hosted Zepp Life (Mi Motion) daily step updater for Unraid. Runs a lightweight Python daemon with plaintext config/tokens persistence and a daily random-window scheduler (default 09:00-11:59 Asia/Shanghai).</Overview>
+  <Category>Tools: Utilities:</Category>
+  <ExtraParams>--init</ExtraParams>
+  <Description>Self-hosted Zepp Life (Mi Motion) daily step updater. Persists plaintext config.json, tokens.json (3-tier token cache), and state.json under /app/data so scheduled runs survive container restarts and Unraid appdata backups cleanly.</Description>
+  <Config Name="Data Directory" Target="/app/data" Default="/mnt/user/appdata/mimotion" Mode="rw" Description="Persistent directory holding config.json, tokens.json, and state.json (recommended on SSD Cache appdata; heartbeat stays in /tmp)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mimotion</Config>
+  <Config Name="System Timezone" Target="TZ" Default="Asia/Shanghai" Mode="" Description="Container OS timezone for system logs (scheduling and step dates always use Asia/Shanghai)." Type="Variable" Display="always" Required="false" Mask="false">Asia/Shanghai</Config>
+  <Config Name="Schedule Window Start (Optional Override)" Target="SCHEDULE_WINDOW_START" Default="" Mode="" Description="Optional override for daily window start (HH:MM, Asia/Shanghai). Leave empty to use config.json (default 09:00)." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Schedule Window End (Optional Override)" Target="SCHEDULE_WINDOW_END" Default="" Mode="" Description="Optional override for daily window end (HH:MM, Asia/Shanghai). Leave empty to use config.json (default 11:59)." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Run Immediately On Start (Optional Override)" Target="RUN_ON_START" Default="" Mode="" Description="Optional override (true/false) to execute once on startup if today has not run yet. Leave empty to use config.json (default false)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Telegram Proxy (Optional)" Target="TELEGRAM_PROXY" Default="" Mode="" Description="Optional HTTP/SOCKS5 proxy used ONLY for Telegram notifications (e.g. http://&lt;NAS_IP&gt;:7890 or socks5h://&lt;NAS_IP&gt;:7890). Zepp/Huami API calls always connect directly." Type="Variable" Display="always" Required="false" Mask="false"/>
+</Container>

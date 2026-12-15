@@ -68,6 +68,7 @@ jobs:
           docker run --rm \
             -v "${PWD}/tests:/app/tests:ro" \
             -v "${PWD}/unraid:/app/unraid:ro" \
+            -v "${PWD}/.github:/app/.github:ro" \
             --entrypoint python mimotion:test \
             -m unittest discover -s /app/tests -v
 
